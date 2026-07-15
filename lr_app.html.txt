@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>左右判定アプリ</title>
+<style>
+    body {
+        font-family: sans-serif;
+        text-align: center;
+        padding: 30px;
+    }
+    button {
+        font-size: 24px;
+        padding: 15px 30px;
+        margin: 10px;
+        border-radius: 10px;
+    }
+    #resultBox {
+        margin-top: 30px;
+        font-size: 28px;
+        letter-spacing: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h2>左右判定アプリ</h2>
+
+<button onclick="pushLR('右')">右</button>
+<button onclick="pushLR('左')">左</button>
+<button onclick="resetLR()">リセット</button>
+
+<div id="resultBox">C2～F2：----</div>
+
+<script>
+let countLR = 0;
+let inputLR = [];
+let resultLR = [];
+
+function pushLR(choice) {
+    if (countLR >= 4) {
+        resetLR();
+    }
+
+    countLR++;
+    inputLR[countLR] = choice;
+
+    let output = "";
+
+    // 1回目
+    if (countLR === 1) {
+        output = (choice === "右") ? "左" : "右";
+        resultLR[1] = output;
+        updateDisplay();
+        return;
+    }
+
+    // 2〜4回目
+    let prevInput = inputLR[countLR - 1];
+    let prevResult = resultLR[countLR - 1];
+
+    if (choice === prevInput) {
+        output = (prevResult === "右") ? "左" : "右";
+    } else {
+        output = prevResult;
+    }
+
+    resultLR[countLR] = output;
+    updateDisplay();
+}
+
+function updateDisplay() {
+    let display = "";
+    for (let i = 1; i <= 4; i++) {
+        display += (resultLR[i] ? resultLR[i] : "-") + " ";
+    }
+    document.getElementById("resultBox").innerText = "C2～F2：" + display;
+}
+
+function resetLR() {
+    countLR = 0;
+    inputLR = [];
+    resultLR = [];
+    updateDisplay();
+}
+</script>
+
+</body>
+</html>
